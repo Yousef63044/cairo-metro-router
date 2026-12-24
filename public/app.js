@@ -15,7 +15,6 @@ const STRINGS = {
     modeFewest: 'أقل تحويلات',
     fit: 'ملاءمة',
     mapHint: 'اضغط على أي محطة في الخريطة لاختيارها.',
-    sourcesTitle: 'المصادر',
     aboutTitle: 'عن المشروع',
     aboutBody:
       'الشبكة هنا مُنمذجة كرسم بياني: كل محطة على كل خط عقدة، وكل انتقال بين محطتين حافة بوزن زمني، وكل تحويل بين خطين حافة مستقلة. المسار يُحسب بخوارزمية ديكسترا، ويُعرض نفسه من خلال واجهة JSON على المسار /api/route.',
@@ -60,7 +59,6 @@ const STRINGS = {
     modeFewest: 'Fewest changes',
     fit: 'Fit',
     mapHint: 'Tap any station on the map to select it.',
-    sourcesTitle: 'Sources',
     aboutTitle: 'About',
     aboutBody:
       'The network is modelled as a graph: every station on every line is a node, every adjacent pair is a timed edge, and every change between two lines is its own edge. Routes come from Dijkstra, and the same result is served as JSON at /api/route.',
@@ -129,7 +127,6 @@ const els = {
   result: document.getElementById('result'),
   chips: document.getElementById('quickChips'),
   legend: document.getElementById('legend'),
-  sources: document.getElementById('sourceList'),
   footMeta: document.getElementById('footMeta'),
   langBtn: document.getElementById('langBtn'),
   zoomIn: document.getElementById('zoomIn'),
@@ -345,20 +342,6 @@ function renderChips() {
 }
 
 function renderSources() {
-  els.sources.replaceChildren();
-  for (const source of data.meta.sources) {
-    const item = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = source.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = source.label;
-    const use = document.createElement('span');
-    use.className = 'src-use';
-    use.textContent = source.usedFor;
-    item.append(link, use);
-    els.sources.append(item);
-  }
   const s = network.graph.stats;
   els.footMeta.textContent = `${s.stations} stations · ${s.lines} lines · ${s.stationLinePairs} platforms · ${s.edges} directed edges · verified ${data.meta.verifiedOn}`;
 }
