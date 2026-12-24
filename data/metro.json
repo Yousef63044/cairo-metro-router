@@ -1,0 +1,838 @@
+{
+  "meta": {
+    "name": "Cairo Metro",
+    "nameEn": "Cairo Metro",
+    "nameAr": "مترو أنفاق القاهرة",
+    "verifiedOn": "2026-12-24",
+    "operator": "National Authority for Tunnels (Egypt); Lines 1-2 operated by the Egyptian Company for Metro Management & Operation, Line 3 by RATP Dev",
+    "timeModel": {
+      "dwellMinutes": 0.5,
+      "transferMinutes": 4,
+      "hopMinutes": "dwellMinutes + straightLineKm / runSpeedKmh * 60",
+      "calibration": {
+        "method": "Running speed for Lines 1 and 2 is solved from the operator's published line length and end-to-end journey time, with a fixed 0.5 minute dwell per stop. Line 3 reuses the mean running speed of the two published lines, so its journey time is derived, not published.",
+        "lines": [
+          {
+            "line": "L1",
+            "lengthKm": 44.0,
+            "endToEndMinutes": 79,
+            "runSpeedKmh": 40.84,
+            "source": "published"
+          },
+          {
+            "line": "L2",
+            "lengthKm": 21.5,
+            "endToEndMinutes": 38,
+            "runSpeedKmh": 41.09,
+            "source": "published"
+          },
+          {
+            "line": "L3",
+            "lengthKm": 34.2,
+            "endToEndMinutes": 59.4,
+            "runSpeedKmh": 40.97,
+            "source": "derived"
+          }
+        ]
+      },
+      "transferBasis": "4 minutes: walking between platforms at an interchange plus an average platform wait, consistent with the operator's 4 minute headway on Line 1 and 2.75-3 minutes on Line 2."
+    },
+    "sources": [
+      {
+        "label": "Cairo Metro official operations, Line 1",
+        "url": "https://www.cairometro.gov.eg/en/operations/1",
+        "usedFor": "35 stations, 44 km, Helwan-New El Marg trip duration 79 minutes, 4 minute headway"
+      },
+      {
+        "label": "Cairo Metro official operations, Line 2",
+        "url": "https://www.cairometro.gov.eg/en/operations/2",
+        "usedFor": "20 stations, 21.5 km, Shubra El Kheima-El Mounib trip duration 38 minutes, headway 2.75-3 minutes"
+      },
+      {
+        "label": "Cairo Governorate transport pages",
+        "url": "https://www.cairo.gov.eg/en/governorate-services/transportation-services/metro/",
+        "usedFor": "station sequences for Lines 1-3 and interchange stations"
+      },
+      {
+        "label": "Wikipedia, List of Cairo Metro stations",
+        "url": "https://en.wikipedia.org/wiki/List_of_Cairo_metro_stations",
+        "usedFor": "station names in Arabic and English, opening dates, cross-check of station count (89)"
+      },
+      {
+        "label": "OpenStreetMap via Overpass API",
+        "url": "https://www.openstreetmap.org/copyright",
+        "usedFor": "WGS84 coordinates of every station and the Nile geometry (ODbL)"
+      }
+    ],
+    "notes": [
+      "Three lines are in service: Line 1, Line 2 and Line 3. Line 4 is under construction and is deliberately not in the routing graph.",
+      "Line 3 runs as one line with two western branches from Kit Kat: to Rod El Farag Corridor and to Cairo University.",
+      "The network has 89 station-line pairs across 84 distinct station locations; five locations are served by two lines (Sadat, Al Shohadaa, Gamal Abdel Nasser, Attaba, Cairo University).",
+      "Journey times are estimates from the documented speed model, not a timetable."
+    ]
+  },
+  "lines": [
+    {
+      "id": "L1",
+      "code": "1",
+      "nameEn": "Line 1",
+      "nameAr": "الخط الأول",
+      "color": "#E2001A",
+      "textColor": "#FFFFFF",
+      "speedKmh": 34.0,
+      "segments": [
+        [
+          "helwan",
+          "ain-helwan",
+          "helwan-university",
+          "wadi-hof",
+          "hadayek-helwan",
+          "el-maasara",
+          "tora-el-asmant",
+          "kozzika",
+          "tora-el-balad",
+          "sakanat-el-maadi",
+          "maadi",
+          "hadayek-el-maadi",
+          "dar-el-salam",
+          "el-zahraa",
+          "mar-girgis",
+          "el-malek-el-saleh",
+          "al-sayeda-zeinab",
+          "saad-zaghloul",
+          "sadat",
+          "gamal-abdel-nasser",
+          "orabi",
+          "al-shohadaa",
+          "ghamra",
+          "el-demerdash",
+          "manshiet-el-sadr",
+          "kobri-el-qobba",
+          "hammamat-el-qobba",
+          "saray-el-qobba",
+          "hadayek-el-zaitoun",
+          "helmeyet-el-zaitoun",
+          "el-matareya",
+          "ain-shams",
+          "ezbet-el-nakhl",
+          "el-marg",
+          "new-el-marg"
+        ]
+      ],
+      "dwellMinutes": 0.5,
+      "lengthKm": 44.0,
+      "endToEndMinutes": 79,
+      "endToEndSource": "published",
+      "runSpeedKmh": 40.84
+    },
+    {
+      "id": "L2",
+      "code": "2",
+      "nameEn": "Line 2",
+      "nameAr": "الخط الثاني",
+      "color": "#0B6EC7",
+      "textColor": "#FFFFFF",
+      "speedKmh": 34.0,
+      "segments": [
+        [
+          "el-mounib",
+          "sakiat-mekky",
+          "om-el-masryeen",
+          "giza",
+          "faisal",
+          "cairo-university",
+          "el-bohoth",
+          "dokki",
+          "opera",
+          "sadat",
+          "mohamed-naguib",
+          "attaba",
+          "al-shohadaa",
+          "massara",
+          "rod-el-farag",
+          "saint-teresa",
+          "el-khalafawy",
+          "el-mezallat",
+          "kolleyyet-el-zeraa",
+          "shubra-el-kheima"
+        ]
+      ],
+      "dwellMinutes": 0.5,
+      "lengthKm": 21.5,
+      "endToEndMinutes": 38,
+      "endToEndSource": "published",
+      "runSpeedKmh": 41.09
+    },
+    {
+      "id": "L3",
+      "code": "3",
+      "nameEn": "Line 3",
+      "nameAr": "الخط الثالث",
+      "color": "#0E9F55",
+      "textColor": "#FFFFFF",
+      "speedKmh": 34.0,
+      "segments": [
+        [
+          "adly-mansour",
+          "el-haykestep",
+          "omar-ibn-el-khattab",
+          "qobaa",
+          "hesham-barakat",
+          "el-nozha",
+          "nadi-el-shams",
+          "alf-maskan",
+          "heliopolis",
+          "haroun",
+          "al-ahram",
+          "koleyet-el-banat",
+          "el-stadium",
+          "ard-el-maared",
+          "abbassia",
+          "abdou-pasha",
+          "el-geish",
+          "bab-el-shaaria",
+          "attaba",
+          "gamal-abdel-nasser",
+          "maspero",
+          "safaa-hegazy",
+          "kit-kat",
+          "sudan",
+          "imbaba",
+          "el-bohy",
+          "el-qawmia",
+          "ring-road",
+          "rod-el-farag-corridor"
+        ],
+        [
+          "adly-mansour",
+          "el-haykestep",
+          "omar-ibn-el-khattab",
+          "qobaa",
+          "hesham-barakat",
+          "el-nozha",
+          "nadi-el-shams",
+          "alf-maskan",
+          "heliopolis",
+          "haroun",
+          "al-ahram",
+          "koleyet-el-banat",
+          "el-stadium",
+          "ard-el-maared",
+          "abbassia",
+          "abdou-pasha",
+          "el-geish",
+          "bab-el-shaaria",
+          "attaba",
+          "gamal-abdel-nasser",
+          "maspero",
+          "safaa-hegazy",
+          "kit-kat",
+          "tawfikia",
+          "wadi-el-nile",
+          "league-of-arab-states",
+          "boulak-el-dakrour",
+          "cairo-university"
+        ]
+      ],
+      "dwellMinutes": 0.5,
+      "runSpeedKmh": 40.97,
+      "lengthKm": 34.2,
+      "endToEndMinutes": 59.4,
+      "endToEndSource": "derived"
+    }
+  ],
+  "stations": [
+    {
+      "id": "helwan",
+      "nameEn": "Helwan",
+      "nameAr": "حلوان",
+      "lat": 29.84888,
+      "lon": 31.3342
+    },
+    {
+      "id": "ain-helwan",
+      "nameEn": "Ain Helwan",
+      "nameAr": "عين حلوان",
+      "lat": 29.86266,
+      "lon": 31.32501
+    },
+    {
+      "id": "helwan-university",
+      "nameEn": "Helwan University",
+      "nameAr": "جامعة حلوان",
+      "lat": 29.86902,
+      "lon": 31.32037,
+      "altNameEn": "Capital University",
+      "altNameAr": "جامعة العاصمة"
+    },
+    {
+      "id": "wadi-hof",
+      "nameEn": "Wadi Hof",
+      "nameAr": "وادي حوف",
+      "lat": 29.87944,
+      "lon": 31.3134
+    },
+    {
+      "id": "hadayek-helwan",
+      "nameEn": "Hadayek Helwan",
+      "nameAr": "حدائق حلوان",
+      "lat": 29.89719,
+      "lon": 31.30407
+    },
+    {
+      "id": "el-maasara",
+      "nameEn": "El Maasara",
+      "nameAr": "المعصرة",
+      "lat": 29.9061,
+      "lon": 31.29973
+    },
+    {
+      "id": "tora-el-asmant",
+      "nameEn": "Tora El Asmant",
+      "nameAr": "طرة الأسمنت",
+      "lat": 29.92585,
+      "lon": 31.28769
+    },
+    {
+      "id": "kozzika",
+      "nameEn": "Kozzika",
+      "nameAr": "كوتسيكا",
+      "lat": 29.93615,
+      "lon": 31.28171
+    },
+    {
+      "id": "tora-el-balad",
+      "nameEn": "Tora El Balad",
+      "nameAr": "طرة البلد",
+      "lat": 29.94633,
+      "lon": 31.27358
+    },
+    {
+      "id": "sakanat-el-maadi",
+      "nameEn": "Sakanat El Maadi",
+      "nameAr": "ثكنات المعادي",
+      "lat": 29.95284,
+      "lon": 31.26347
+    },
+    {
+      "id": "maadi",
+      "nameEn": "Maadi",
+      "nameAr": "المعادي",
+      "lat": 29.95984,
+      "lon": 31.25807
+    },
+    {
+      "id": "hadayek-el-maadi",
+      "nameEn": "Hadayek El Maadi",
+      "nameAr": "حدائق المعادي",
+      "lat": 29.9701,
+      "lon": 31.25067
+    },
+    {
+      "id": "dar-el-salam",
+      "nameEn": "Dar El Salam",
+      "nameAr": "دار السلام",
+      "lat": 29.98203,
+      "lon": 31.2422
+    },
+    {
+      "id": "el-zahraa",
+      "nameEn": "El Zahraa",
+      "nameAr": "الزهراء",
+      "lat": 29.99544,
+      "lon": 31.23136
+    },
+    {
+      "id": "mar-girgis",
+      "nameEn": "Mar Girgis",
+      "nameAr": "مار جرجس",
+      "lat": 30.00585,
+      "lon": 31.22952
+    },
+    {
+      "id": "el-malek-el-saleh",
+      "nameEn": "El Malek El Saleh",
+      "nameAr": "الملك الصالح",
+      "lat": 30.01595,
+      "lon": 31.2322
+    },
+    {
+      "id": "al-sayeda-zeinab",
+      "nameEn": "Al Sayeda Zeinab",
+      "nameAr": "السيدة زينب",
+      "lat": 30.02925,
+      "lon": 31.23539
+    },
+    {
+      "id": "saad-zaghloul",
+      "nameEn": "Saad Zaghloul",
+      "nameAr": "سعد زغلول",
+      "lat": 30.03657,
+      "lon": 31.23808
+    },
+    {
+      "id": "sadat",
+      "nameEn": "Sadat",
+      "nameAr": "السادات",
+      "lat": 30.04395,
+      "lon": 31.23538
+    },
+    {
+      "id": "gamal-abdel-nasser",
+      "nameEn": "Gamal Abdel Nasser",
+      "nameAr": "جمال عبد الناصر",
+      "lat": 30.05356,
+      "lon": 31.2388,
+      "shortEn": "Nasser"
+    },
+    {
+      "id": "orabi",
+      "nameEn": "Orabi",
+      "nameAr": "عرابي",
+      "lat": 30.05733,
+      "lon": 31.24254
+    },
+    {
+      "id": "al-shohadaa",
+      "nameEn": "Al Shohadaa",
+      "nameAr": "الشهداء",
+      "lat": 30.06185,
+      "lon": 31.24602
+    },
+    {
+      "id": "ghamra",
+      "nameEn": "Ghamra",
+      "nameAr": "غمرة",
+      "lat": 30.06896,
+      "lon": 31.26467
+    },
+    {
+      "id": "el-demerdash",
+      "nameEn": "El Demerdash",
+      "nameAr": "الدمرداش",
+      "lat": 30.07726,
+      "lon": 31.27781
+    },
+    {
+      "id": "manshiet-el-sadr",
+      "nameEn": "Manshiet El Sadr",
+      "nameAr": "منشية الصدر",
+      "lat": 30.08221,
+      "lon": 31.28784
+    },
+    {
+      "id": "kobri-el-qobba",
+      "nameEn": "Kobri El Qobba",
+      "nameAr": "كوبري القبة",
+      "lat": 30.08697,
+      "lon": 31.29382
+    },
+    {
+      "id": "hammamat-el-qobba",
+      "nameEn": "Hammamat El Qobba",
+      "nameAr": "حمامات القبة",
+      "lat": 30.09034,
+      "lon": 31.29811
+    },
+    {
+      "id": "saray-el-qobba",
+      "nameEn": "Saray El Qobba",
+      "nameAr": "سراي القبة",
+      "lat": 30.09807,
+      "lon": 31.30475
+    },
+    {
+      "id": "hadayek-el-zaitoun",
+      "nameEn": "Hadayek El Zaitoun",
+      "nameAr": "حدائق الزيتون",
+      "lat": 30.1052,
+      "lon": 31.30994
+    },
+    {
+      "id": "helmeyet-el-zaitoun",
+      "nameEn": "Helmeyet El Zaitoun",
+      "nameAr": "حلمية الزيتون",
+      "lat": 30.11435,
+      "lon": 31.3139
+    },
+    {
+      "id": "el-matareya",
+      "nameEn": "El Matareya",
+      "nameAr": "المطرية",
+      "lat": 30.12138,
+      "lon": 31.31397
+    },
+    {
+      "id": "ain-shams",
+      "nameEn": "Ain Shams",
+      "nameAr": "عين شمس",
+      "lat": 30.13104,
+      "lon": 31.31908
+    },
+    {
+      "id": "ezbet-el-nakhl",
+      "nameEn": "Ezbet El Nakhl",
+      "nameAr": "عزبة النخل",
+      "lat": 30.13928,
+      "lon": 31.32449
+    },
+    {
+      "id": "el-marg",
+      "nameEn": "El Marg",
+      "nameAr": "المرج",
+      "lat": 30.15208,
+      "lon": 31.33577
+    },
+    {
+      "id": "new-el-marg",
+      "nameEn": "New El Marg",
+      "nameAr": "المرج الجديدة",
+      "lat": 30.16351,
+      "lon": 31.33827
+    },
+    {
+      "id": "el-mounib",
+      "nameEn": "El Mounib",
+      "nameAr": "المنيب",
+      "lat": 29.98114,
+      "lon": 31.21198
+    },
+    {
+      "id": "sakiat-mekky",
+      "nameEn": "Sakiat Mekky",
+      "nameAr": "ساقية مكي",
+      "lat": 29.99549,
+      "lon": 31.20861
+    },
+    {
+      "id": "om-el-masryeen",
+      "nameEn": "Om El Masryeen",
+      "nameAr": "أم المصريين",
+      "lat": 30.00521,
+      "lon": 31.20796
+    },
+    {
+      "id": "giza",
+      "nameEn": "Giza",
+      "nameAr": "الجيزة",
+      "lat": 30.01057,
+      "lon": 31.20712
+    },
+    {
+      "id": "faisal",
+      "nameEn": "Faisal",
+      "nameAr": "فيصل",
+      "lat": 30.01729,
+      "lon": 31.20403
+    },
+    {
+      "id": "cairo-university",
+      "nameEn": "Cairo University",
+      "nameAr": "جامعة القاهرة",
+      "lat": 30.02545,
+      "lon": 31.20128
+    },
+    {
+      "id": "el-bohoth",
+      "nameEn": "El Bohoth",
+      "nameAr": "البحوث",
+      "lat": 30.03578,
+      "lon": 31.20034
+    },
+    {
+      "id": "dokki",
+      "nameEn": "Dokki",
+      "nameAr": "الدقي",
+      "lat": 30.03822,
+      "lon": 31.21204
+    },
+    {
+      "id": "opera",
+      "nameEn": "Opera",
+      "nameAr": "الأوبرا",
+      "lat": 30.04196,
+      "lon": 31.22506
+    },
+    {
+      "id": "mohamed-naguib",
+      "nameEn": "Mohamed Naguib",
+      "nameAr": "محمد نجيب",
+      "lat": 30.04539,
+      "lon": 31.24428
+    },
+    {
+      "id": "attaba",
+      "nameEn": "Attaba",
+      "nameAr": "العتبة",
+      "lat": 30.05243,
+      "lon": 31.2469
+    },
+    {
+      "id": "massara",
+      "nameEn": "Massara",
+      "nameAr": "مسرة",
+      "lat": 30.0711,
+      "lon": 31.24502
+    },
+    {
+      "id": "rod-el-farag",
+      "nameEn": "Rod El Farag",
+      "nameAr": "روض الفرج",
+      "lat": 30.08056,
+      "lon": 31.24535
+    },
+    {
+      "id": "saint-teresa",
+      "nameEn": "Saint Teresa",
+      "nameAr": "سانتا تريزا",
+      "lat": 30.0883,
+      "lon": 31.24541
+    },
+    {
+      "id": "el-khalafawy",
+      "nameEn": "El Khalafawy",
+      "nameAr": "الخلفاوي",
+      "lat": 30.09779,
+      "lon": 31.24544
+    },
+    {
+      "id": "el-mezallat",
+      "nameEn": "El Mezallat",
+      "nameAr": "المظلات",
+      "lat": 30.10409,
+      "lon": 31.24612
+    },
+    {
+      "id": "kolleyyet-el-zeraa",
+      "nameEn": "Kolleyyet El Zeraa",
+      "nameAr": "كلية الزراعة",
+      "lat": 30.11376,
+      "lon": 31.24874
+    },
+    {
+      "id": "shubra-el-kheima",
+      "nameEn": "Shubra El Kheima",
+      "nameAr": "شبرا الخيمة",
+      "lat": 30.12409,
+      "lon": 31.24349
+    },
+    {
+      "id": "adly-mansour",
+      "nameEn": "Adly Mansour",
+      "nameAr": "عدلي منصور",
+      "lat": 30.14703,
+      "lon": 31.42152
+    },
+    {
+      "id": "el-haykestep",
+      "nameEn": "El Haykestep",
+      "nameAr": "الهايكستب",
+      "lat": 30.14388,
+      "lon": 31.40485
+    },
+    {
+      "id": "omar-ibn-el-khattab",
+      "nameEn": "Omar Ibn El Khattab",
+      "nameAr": "عمر بن الخطاب",
+      "lat": 30.14041,
+      "lon": 31.39448
+    },
+    {
+      "id": "qobaa",
+      "nameEn": "Qobaa",
+      "nameAr": "قباء",
+      "lat": 30.13476,
+      "lon": 31.38406
+    },
+    {
+      "id": "hesham-barakat",
+      "nameEn": "Hesham Barakat",
+      "nameAr": "هشام بركات",
+      "lat": 30.13097,
+      "lon": 31.37309
+    },
+    {
+      "id": "el-nozha",
+      "nameEn": "El Nozha",
+      "nameAr": "النزهة",
+      "lat": 30.12812,
+      "lon": 31.36052
+    },
+    {
+      "id": "nadi-el-shams",
+      "nameEn": "Nadi El Shams",
+      "nameAr": "نادي الشمس",
+      "lat": 30.12231,
+      "lon": 31.34397
+    },
+    {
+      "id": "alf-maskan",
+      "nameEn": "Alf Maskan",
+      "nameAr": "ألف مسكن",
+      "lat": 30.11807,
+      "lon": 31.33983
+    },
+    {
+      "id": "heliopolis",
+      "nameEn": "Heliopolis",
+      "nameAr": "هليوبوليس",
+      "lat": 30.10796,
+      "lon": 31.33818
+    },
+    {
+      "id": "haroun",
+      "nameEn": "Haroun",
+      "nameAr": "هارون",
+      "lat": 30.10111,
+      "lon": 31.33276
+    },
+    {
+      "id": "al-ahram",
+      "nameEn": "Al Ahram",
+      "nameAr": "الأهرام",
+      "lat": 30.09132,
+      "lon": 31.3265
+    },
+    {
+      "id": "koleyet-el-banat",
+      "nameEn": "Koleyet El Banat",
+      "nameAr": "كلية البنات",
+      "lat": 30.08437,
+      "lon": 31.32925
+    },
+    {
+      "id": "el-stadium",
+      "nameEn": "El Stadium",
+      "nameAr": "الإستاد",
+      "lat": 30.07295,
+      "lon": 31.3174
+    },
+    {
+      "id": "ard-el-maared",
+      "nameEn": "Ard El Maared",
+      "nameAr": "أرض المعارض",
+      "lat": 30.07333,
+      "lon": 31.30115
+    },
+    {
+      "id": "abbassia",
+      "nameEn": "Abbassia",
+      "nameAr": "العباسية",
+      "lat": 30.07279,
+      "lon": 31.28409
+    },
+    {
+      "id": "abdou-pasha",
+      "nameEn": "Abdou Pasha",
+      "nameAr": "عبده باشا",
+      "lat": 30.06536,
+      "lon": 31.27644
+    },
+    {
+      "id": "el-geish",
+      "nameEn": "El Geish",
+      "nameAr": "الجيش",
+      "lat": 30.06226,
+      "lon": 31.26797
+    },
+    {
+      "id": "bab-el-shaaria",
+      "nameEn": "Bab El Shaaria",
+      "nameAr": "باب الشعرية",
+      "lat": 30.05371,
+      "lon": 31.25587
+    },
+    {
+      "id": "maspero",
+      "nameEn": "Maspero",
+      "nameAr": "ماسبيرو",
+      "lat": 30.05549,
+      "lon": 31.23221
+    },
+    {
+      "id": "safaa-hegazy",
+      "nameEn": "Safaa Hegazy",
+      "nameAr": "صفاء حجازي",
+      "lat": 30.0624,
+      "lon": 31.22252
+    },
+    {
+      "id": "kit-kat",
+      "nameEn": "Kit Kat",
+      "nameAr": "الكيت كات",
+      "lat": 30.06679,
+      "lon": 31.21299
+    },
+    {
+      "id": "sudan",
+      "nameEn": "Sudan",
+      "nameAr": "السودان",
+      "lat": 30.06978,
+      "lon": 31.20534
+    },
+    {
+      "id": "imbaba",
+      "nameEn": "Imbaba",
+      "nameAr": "إمبابة",
+      "lat": 30.07595,
+      "lon": 31.20756
+    },
+    {
+      "id": "el-bohy",
+      "nameEn": "El Bohy",
+      "nameAr": "البوهي",
+      "lat": 30.08212,
+      "lon": 31.21049
+    },
+    {
+      "id": "el-qawmia",
+      "nameEn": "El Qawmia El Arabia",
+      "nameAr": "القومية العربية",
+      "lat": 30.0932,
+      "lon": 31.20888,
+      "altNameEn": "El Qawmia"
+    },
+    {
+      "id": "ring-road",
+      "nameEn": "Ring Road",
+      "nameAr": "الطريق الدائري",
+      "lat": 30.09641,
+      "lon": 31.19958
+    },
+    {
+      "id": "rod-el-farag-corridor",
+      "nameEn": "Rod El Farag Corridor",
+      "nameAr": "محور روض الفرج",
+      "lat": 30.10225,
+      "lon": 31.18421
+    },
+    {
+      "id": "tawfikia",
+      "nameEn": "Tawfikia",
+      "nameAr": "التوفيقية",
+      "lat": 30.06507,
+      "lon": 31.20216
+    },
+    {
+      "id": "wadi-el-nile",
+      "nameEn": "Wadi El Nile",
+      "nameAr": "وادي النيل",
+      "lat": 30.05846,
+      "lon": 31.20102
+    },
+    {
+      "id": "league-of-arab-states",
+      "nameEn": "League of Arab States",
+      "nameAr": "جامعة الدول العربية",
+      "lat": 30.05095,
+      "lon": 31.19969
+    },
+    {
+      "id": "boulak-el-dakrour",
+      "nameEn": "Boulak El Dakrour",
+      "nameAr": "بولاق الدكرور",
+      "lat": 30.03754,
+      "lon": 31.1955
+    }
+  ]
+}
