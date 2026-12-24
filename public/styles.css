@@ -594,3 +594,10 @@ code, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
   padding: 0; margin: -1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
+
+/* ---------- responsive safety net: nothing may exceed the viewport ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+img,video,iframe,svg,canvas{max-width:100%}
+img,video{height:auto}
+:where(div,section,article,figure,main,header,footer,nav,ul,ol,li,form,fieldset){min-width:0}
+:where(.wrap,.container,.prose,.hero-in,.grid,.split,.city,.card,.row,.flex){max-width:100%}
