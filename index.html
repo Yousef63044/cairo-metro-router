@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مترو القاهرة — مخطط المسارات</title>
+<meta name="description" content="مخطط مسارات مترو أنفاق القاهرة: أقصر طريق بين أي محطتين، مع عدد المحطات ومحطات التحويل والزمن التقديري.">
+<meta name="theme-color" content="#f7f4ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314181f'/%3E%3Cpath d='M9 9v9a7 7 0 0 0 14 0V9' stroke='%23f7f4ee' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='24' r='2' fill='%230e9f55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="public/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="26" height="26"><path d="M9 9v9a7 7 0 0 0 14 0V9" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="16" cy="24" r="2" fill="currentColor"/></svg>
+    </span>
+    <div class="brand-text">
+      <h1 data-i18n="appTitle">مترو القاهرة</h1>
+      <p data-i18n="appSubtitle">مخطط المسارات</p>
+    </div>
+  </div>
+  <button id="langBtn" class="lang" type="button" aria-label="Switch language">
+    <span class="lang-current">EN</span>
+  </button>
+</header>
+
+<main class="layout">
+
+  <section class="panel" aria-label="Planner">
+    <form id="plannerForm" class="planner" autocomplete="off">
+      <div class="picker" data-picker="from">
+        <label for="fromInput" data-i18n="from">من</label>
+        <div class="picker-field">
+          <span class="picker-dot dot-from" aria-hidden="true"></span>
+          <input id="fromInput" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="fromList" placeholder="اكتب اسم المحطة">
+          <button type="button" class="picker-clear" aria-label="clear" hidden>×</button>
+        </div>
+        <ul class="picker-list" id="fromList" role="listbox" hidden></ul>
+      </div>
+
+      <button type="button" id="swapBtn" class="swap" aria-label="Swap stations" title="تبديل">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4v13m0 0-3-3m3 3 3-3M17 20V7m0 0 3 3m-3-3-3 3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="picker" data-picker="to">
+        <label for="toInput" data-i18n="to">إلى</label>
+        <div class="picker-field">
+          <span class="picker-dot dot-to" aria-hidden="true"></span>
+          <input id="toInput" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="toList" placeholder="اكتب اسم المحطة">
+          <button type="button" class="picker-clear" aria-label="clear" hidden>×</button>
+        </div>
+        <ul class="picker-list" id="toList" role="listbox" hidden></ul>
+      </div>
+
+      <div class="mode" role="radiogroup" aria-label="Objective">
+        <button type="button" class="mode-btn is-on" data-mode="time" role="radio" aria-checked="true" data-i18n="modeFastest">الأسرع</button>
+        <button type="button" class="mode-btn" data-mode="transfers" role="radio" aria-checked="false" data-i18n="modeFewest">أقل تحويلات</button>
+      </div>
+
+      <button type="submit" class="go" data-i18n="go">اعرض المسار</button>
+    </form>
+
+    <div class="chips" id="quickChips" aria-label="Suggestions"></div>
+
+    <section class="result" id="result" aria-live="polite" hidden></section>
+  </section>
+
+  <section class="mapcard" aria-label="Map">
+    <div class="map-tools">
+      <div class="zoom">
+        <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+        <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+        <button type="button" id="zoomFit" aria-label="Fit" class="fit" data-i18n="fit">ملاءمة</button>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="map-scroll" id="mapScroll">
+      <svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cairo Metro map"></svg>
+    </div>
+    <p class="map-hint" data-i18n="mapHint">اضغط على أي محطة في الخريطة لاختيارها.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-block">
+    <h2 data-i18n="sourcesTitle">المصادر</h2>
+    <ul id="sourceList" class="sources"></ul>
+  </div>
+  <div class="foot-block">
+    <h2 data-i18n="aboutTitle">عن المشروع</h2>
+    <p class="foot-note" data-i18n="aboutBody">هذا المشروع يقرأ شبكة المترو كرسم بياني: كل محطة على كل خط عقدة، وكل انتقال بين محطتين حافة بوزن زمني. المسار يُحسب بخوارزمية ديكسترا، ويُعرض نفسه من خلال واجهة JSON على المسار <code>/api/route</code>.</p>
+    <p class="foot-meta" id="footMeta" dir="ltr"></p>
+  </div>
+</footer>
+
+<script type="module" src="public/app.js"></script>
+</body>
+</html>

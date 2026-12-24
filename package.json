@@ -1,0 +1,25 @@
+{
+  "name": "cairo-metro-router",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cairo Metro route planner: a real graph model, Dijkstra behind a JSON API, and an Arabic-first RTL map interface.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "check": "node scripts/check-data.js"
+  },
+  "keywords": [
+    "cairo-metro",
+    "dijkstra",
+    "shortest-path",
+    "transit",
+    "rtl",
+    "arabic"
+  ],
+  "license": "MIT"
+}
