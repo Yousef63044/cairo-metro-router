@@ -17,7 +17,7 @@ const STRINGS = {
     mapHint: 'اضغط على أي محطة في الخريطة لاختيارها.',
     aboutTitle: 'عن المشروع',
     aboutBody:
-      'الشبكة هنا مُنمذجة كرسم بياني: كل محطة على كل خط عقدة، وكل انتقال بين محطتين حافة بوزن زمني، وكل تحويل بين خطين حافة مستقلة. المسار يُحسب بخوارزمية ديكسترا، ويُعرض نفسه من خلال واجهة JSON على المسار /api/route.',
+      'كل محطة على كل خط في الشبكة، وأي انتقال بين خطين. تختار البداية والنهاية، فيطلعلك أقصر مسار بالزمن وعدد المحطات والتحويلات.',
     minutes: ['دقيقة', 'دقيقتان', 'دقائق', 'دقيقة'],
     stops: ['محطة', 'محطتان', 'محطات', 'محطة'],
     transfers: ['تحويل', 'تحويلان', 'تحويلات', 'تحويل'],
@@ -61,7 +61,7 @@ const STRINGS = {
     mapHint: 'Tap any station on the map to select it.',
     aboutTitle: 'About',
     aboutBody:
-      'The network is modelled as a graph: every station on every line is a node, every adjacent pair is a timed edge, and every change between two lines is its own edge. Routes come from Dijkstra, and the same result is served as JSON at /api/route.',
+      'Every station on every line, and every change between two lines. Pick a start and an end, and you get the shortest journey by time, with the number of stops and the interchanges.',
     minutes: ['minute', 'minutes', 'minutes', 'minutes'],
     stops: ['stop', 'stops', 'stops', 'stops'],
     transfers: ['change', 'changes', 'changes', 'changes'],
