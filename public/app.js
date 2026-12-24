@@ -138,11 +138,11 @@ const els = {
 };
 
 const [data, nile] = await Promise.all([
-  fetch('../data/metro.json').then((r) => {
+  fetch(new URL('../data/metro.json', import.meta.url)).then((r) => {
     if (!r.ok) throw new Error('could not load data/metro.json');
     return r.json();
   }),
-  fetch('../data/nile.json').then((r) => (r.ok ? r.json() : [])).catch(() => []),
+  fetch(new URL('../data/nile.json', import.meta.url)).then((r) => (r.ok ? r.json() : [])).catch(() => []),
 ]);
 
 const network = createNetwork(data);
